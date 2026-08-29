@@ -50,8 +50,8 @@ const NewsCategories = Vue.component('new-categories', {
       <p class ="text-center"> A simple approach to news telling.</p>
     </div>
     <div class = "d-flex justify-content-center align-items-center" > 
-      <div class = "grid-container_c "> 
-        <div class ="categories"> <h6> Text</h6></div>
+      <div class = "grid-container_c  "> 
+        <div @click = "selectTopic" class ="categories"> <h6> Text</h6></div>
         <div class ="categories"> <h6> Text</h6></div>
         <div class ="categories"> <h6> Text</h6></div>
         <div class ="categories"> <h6> Text</h6></div>
@@ -64,19 +64,25 @@ const NewsCategories = Vue.component('new-categories', {
     </div>
     <div> 
       <p>Choose four (4) of your favourite categories</p>
-      <button><span> NEXT </span> </button>
+      <button class = "btn text-white pt-2 pb-2 pl-4 pr-4 m-0" id= "next_btn"><span> NEXT </span> </button>
     </div>
 
   </div>
   `,data: function () {
     return {
       categories: '',
+
     }
   },
   created: function () {
     
       console.log(document.getElementsByClassName("grid-container"));
     
+  }, 
+  methods: {
+    selectTopic: function(){
+      console.log('I was clicked');
+    }
   }
 
 });
@@ -85,23 +91,38 @@ const NewsList = Vue.component('news-list', {
 
   template:  `
   <div> 
-    <h1>News </h1>
+      <div class = "d-flex flex-row"> 
+        <h2 class = "heading mt-4 ml-3 mr-2 mb-2 "> Welcome to <span class = "">News Central</span></h2>
+
+        <div class = "d-flex flex-column ml-auto mr-5">
+        <p class  = "m-2  ">You are searching for {{ searchTerm }}</p> 
+        <div class = "d-flex flew-row ">
+          <label class = "sr-only" for= "search"> Search </label> 
+          <input type="search" name="search" v-model ="searchTerm" id = "search" class = "form-control mb-2 mr-sm-2" 
+          placeholder = "Enter search term here "/> 
+          <button class="btn btn-primary mt-2 mb-2" @click=searchNews>Search</button>
+
+        </div>
+        </div>
+      </div>
+      <div class = "quick_topics"> 
+        <div> <h6>Entertainment </h6>  </div>
+        <div> <h6> Sports   </h6></div>
+        <div> <h6>Gaming </h6> </div>
+        <div> <h6>Latest News </h6></div>
+        <div> <h6>Cars   </h6></div>  
+      </div>
+   
     <div class = "form-group mx-sm-3 mb-2 form-inline d-flex flex-column justify-content-center">
               
-              <p class  = "m-2  ">You are searching for {{ searchTerm }}</p> 
-              <div class = "d-flex flew-row">
-                <label class = "sr-only" for= "search"> Search </label> 
-                <input type="search" name="search" v-model ="searchTerm" id = "search" class = "form-control mb-2 mr-sm-2" 
-                placeholder = "Enter search term here "/> 
-                <button class="btn btn-primary mt-2 mb-2" @click=searchNews >Search</button>
-              </div>
+             
               
     </div>
     <div class = "news">
       
-      <ul class = "news__list d-flex flex-row flex-wrap p-3 mb-3 justify-content-center">
-        <li v-for='article in articles' class = "box-shadow news_item border btop p-3 mb-4 mr-3 ml-2 col-md-3 d-flex flex-column rounded"> 
-         <h6 class = "font-weight-bold" >{{ article.title}} </h6> 
+      <ul class = "news_list d-flex flex-row flex-wrap p-3 mb-3 justify-content-center">
+        <li v-for='article in articles' class = "box-shadow news_item border p-3 mb-4 mr-3 ml-2 col-md-3 d-flex flex-column rounded"> 
+         <h6 class = "font-weight-bold text-white text-start" >{{ article.title}} </h6> 
          <img class = "w-100 h-50 ml-0 mr-0 mt-2 mb-2 justify-content-center" :src=" article.urlToImage ? article.urlToImage : '/static/images/placeholder.png'" :key = article.urlToImage />
          <span class = " mb-5 font-sm">{{ article.description}}</span></li>
       </ul>
@@ -160,7 +181,7 @@ const NewsList = Vue.component('news-list', {
   
 });
 
-const Home = Vue.component('home', {
+const StartUp = Vue.component('start-up', {
   template: `
 
   <div class =" foundation  d-flex flex-column "> 
@@ -182,7 +203,7 @@ const Home = Vue.component('home', {
 const router = new VueRouter({
   mode: 'history',
   routes: [
-    { path: '/', component: Home },
+    { path: '/', component: StartUp },
     { path: '/news', component: NewsList }, 
     { path: '/choosecategories', component: NewsCategories }
   ]
