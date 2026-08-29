@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    "./lib/**/*.ts",
+    "./**/examples.ts",
+    "./**/solutions.ts",
+    "./11-reading-real-typescript/**/*.ts",
+    "./12-capstone-typed-news/solutions/**/*.ts",
+    "./12-capstone-typed-news/src/main-solutions.ts"
+  ]
+}
